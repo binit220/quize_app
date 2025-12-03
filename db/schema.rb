@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_12_03_110123) do
+ActiveRecord::Schema[7.1].define(version: 2025_12_03_121023) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -25,12 +25,14 @@ ActiveRecord::Schema[7.1].define(version: 2025_12_03_110123) do
 
   create_table "question_submissions", force: :cascade do |t|
     t.bigint "question_id", null: false
-    t.bigint "option_id", null: false
+    t.bigint "option_id"
     t.text "text_answer"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "response_id", null: false
     t.index ["option_id"], name: "index_question_submissions_on_option_id"
     t.index ["question_id"], name: "index_question_submissions_on_question_id"
+    t.index ["response_id"], name: "index_question_submissions_on_response_id"
   end
 
   create_table "questions", force: :cascade do |t|
@@ -74,6 +76,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_12_03_110123) do
   add_foreign_key "options", "questions"
   add_foreign_key "question_submissions", "options"
   add_foreign_key "question_submissions", "questions"
+  add_foreign_key "question_submissions", "responses"
   add_foreign_key "questions", "quizzes"
   add_foreign_key "quizzes", "users"
   add_foreign_key "responses", "quizzes"

@@ -1,0 +1,15 @@
+<%= form_with model: [:admin, @quiz, @question, @option], local: true do |f| %>
+  <div class="mb-3">
+    <%= f.label :option_text, class: "form-label" %>
+    <%= f.text_field :option_text, class: "form-control", required: true %>
+  </div>
+
+  <div class="form-check mb-3">
+    <%= f.check_box :is_correct, {}, true, false, class: "form-check-input" %>
+    <%= f.label :is_correct, "Correct option", class: "form-check-label" %>
+  </div>
+
+  <div class="d-flex justify-content-end">
+    <%= f.submit class: "btn btn-primary" %>
+  </div>
+<% end %>

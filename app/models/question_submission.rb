@@ -8,10 +8,10 @@ class QuestionSubmission < ApplicationRecord
   private
 
   def presence_of_answer
-    if (question.text? || question.true_false?) && option.blank?
-      errors.add(:option, "must be present")
-    elsif question.mcq? && text_answer.blank?
-      errors.add(:text_answer, "must be present")
+    if question.mcq? || question.true_false?
+      errors.add(:option, "must be present") if option.blank?
+    elsif question.text?
+      errors.add(:text_answer, "must be present") if text_answer.blank?
     end
   end
 end
