@@ -5,5 +5,5 @@ class Option < ApplicationRecord
   validates :option_text, presence: true
   validates :is_correct, presence: true, inclusion: { in: [true, false] }
 
-  enum is_correct: { correct: 0, incorrect: 1 }
+  enum is_correct: { correct: true, incorrect: false }
 end

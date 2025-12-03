@@ -5,7 +5,7 @@ class User < ApplicationRecord
 
   validates :email, presence: true, uniqueness: true
   validates :password, presence: true, length: { minimum: 6 }
-  validates :role, presence: true, inclusion: { in: %w[admin user] }
+  validates :role, presence: true, inclusion: { in: %w[regular admin] }
 
-  enum role: { admin: 0, user: 1 }
+  enum role: { regular: 0, admin: 1 }
 end
